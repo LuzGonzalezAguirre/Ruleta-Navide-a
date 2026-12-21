@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#102e26">
+<title>Navidad en familia 2026</title>
+<style>
+:root{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#fff8e8;background:#102e26;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;min-height:100dvh;background:radial-gradient(ellipse at 50% 15%,#245c46 0,#102e26 55%,#0b201b 100%);padding:18px 14px 32px}
+main{max-width:500px;margin:0 auto}
+.stage{padding:16px 12px 18px;border:1px solid #b99b62;border-radius:22px;text-align:center;background:#102e2633;box-shadow:0 18px 50px #0003}
+.spark{color:#ead092;letter-spacing:9px;font-size:16px}
+.date{font-size:10px;letter-spacing:3px;color:#e8cb8a;margin-top:12px}
+h1{font:normal clamp(27px,7.5vw,36px) Georgia,serif;margin:8px 0}
+.names{font-size:13px;color:#ecdcc0;margin:0}
+.wheelbox{position:relative;width:100%;max-width:400px;aspect-ratio:1;margin:16px auto}
+canvas{display:block;width:100%;height:100%;border-radius:50%}
+.pointer{position:absolute;top:0;left:50%;transform:translateX(-50%);width:0;height:0;border-left:14px solid transparent;border-right:14px solid transparent;border-top:32px solid #ffdfa0;filter:drop-shadow(0 2px 2px #0008)}
+button{font:inherit;cursor:pointer}
+.spin{width:100%;max-width:400px;min-height:52px;background:linear-gradient(120deg,#f9e4ab,#d9ad59);color:#442d16;border:0;border-radius:13px;font-weight:800;letter-spacing:1px;font-size:17px}
+button:disabled{opacity:.55;cursor:default}button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #d4b16a;outline-offset:3px}
+.result{border:1px solid #d8b67570;background:#ffffff0a;padding:16px 8px;border-radius:13px;max-width:400px;min-height:100px;margin:16px auto 0}
+.result-caption{font-size:10px;letter-spacing:3px;color:#e9c986}
+.result-text{font:normal clamp(22px,6.5vw,29px) Georgia,serif;line-height:1.25;margin-top:10px}
+.sub{font-size:13px;color:#ecdcc0;margin-top:5px}
+.celebration{color:#f6d48e;font-size:18px;letter-spacing:3px}
+.track{height:6px;border-radius:6px;background:#ffffff25;overflow:hidden;max-width:400px;margin:12px auto 5px}
+.fill{height:100%;background:#efd28c;width:0%;transition:width .25s}
+.progress{font-size:12px;color:#efe0c3}
+.panel{border:1px solid #d8b67540;border-radius:14px;padding:14px;margin-top:12px;background:#102e26b3}
+.panel-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
+h2{font-size:16px;margin:0;font-weight:650}.reset{min-height:44px;border:1px solid #d8b67570;border-radius:10px;padding:9px 15px;background:#1c4839;color:#fff8e8}
+.empty{font-size:14px;color:#ecdcc0;margin:12px 0 0}
+.pair{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #d8b67530;font-size:14px}
+.badge{font-size:11px;border:1px solid #d8b67550;border-radius:20px;padding:3px 8px;margin-left:auto;white-space:nowrap;color:#efe0c3}
+.badge.done{background:#e9c986;color:#342e21}
+.history{padding:0;margin:8px 0 0;list-style:none}
+.num{color:#d0b878;font-variant-numeric:tabular-nums}
+.unique{display:flex;align-items:center;gap:10px;min-height:44px;font-size:14px;margin-top:6px}
+.unique input{width:20px;height:20px;accent-color:#e9c986}
+summary{cursor:pointer;font-weight:600;padding:7px 0}
+[hidden]{display:none!important}
+.config-summary{display:flex;align-items:center;justify-content:space-between;gap:10px;color:#f2d8a2;list-style:none}
+.config-summary::-webkit-details-marker{display:none}.config-summary::after{content:"+";color:#e9c986;font-size:20px;font-weight:400}details[open]>.config-summary::after{content:"−"}
+.config-fieldset{border:0;margin:0;padding:12px 0 0;min-width:0}.config-fieldset:disabled{opacity:.6}
+.config-block+.config-block{border-top:1px solid #d8b67535;margin-top:20px;padding-top:18px}
+.config-block h3{font-size:15px;margin:0 0 10px}.config-label{display:block;font-size:11px;letter-spacing:.5px;color:#e8cb8a;font-weight:600;margin-bottom:5px}
+.config-note{font-size:12px;line-height:1.45;color:#d7cbb2;margin:8px 0 12px}
+.config-input,.config-select{display:block;box-sizing:border-box;min-width:0;width:100%;height:44px;min-height:44px;padding:9px 10px;border:1px solid #c9ad6d75;border-radius:9px;background:#0d2e25;color:#fff8e8;font:inherit;font-size:16px}
+.config-select{padding-right:5px}.config-input[type=number]{padding:8px 5px;text-align:center}
+.config-button{min-height:44px;border:1px solid #d8b67570;border-radius:9px;padding:8px 12px;background:#245642;color:#fff8e8;font-weight:650;font-size:13px}
+.config-button.gold{background:linear-gradient(120deg,#f9e4ab,#d9ad59);color:#442d16;border:0;font-weight:800}
+.config-button.danger{background:#6b2634;border-color:#b06564}.config-button.compact{min-width:44px;width:44px;padding:0;font-size:20px;font-weight:400}
+.config-button.full{width:100%}.config-person{display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:8px;margin:8px 0}
+.config-add-person{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin-top:13px}
+.config-checkbox{display:flex;align-items:flex-start;gap:9px;font-size:12px;color:#ecdcc0;line-height:1.4;margin:9px 0 0}.config-checkbox input{accent-color:#e9c986;width:18px;height:18px;flex:none;margin:0}
+.config-gift-head,.config-gift{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 57px 44px;gap:6px;align-items:center}
+.config-gift-head{margin-top:13px}.config-gift{padding:7px 0;border-bottom:1px solid #d8b67520}.config-gift-head .config-label{margin:0}
+.config-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:18px}.config-actions .gold{grid-column:1/-1}
+.config-stat{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0 0 10px;font-size:12px;color:#ecdcc0}
+.config-feedback{font-size:12px;line-height:1.45;color:#f5d49b;margin:9px 0;overflow-wrap:anywhere}.config-feedback.error{color:#ffb8b8}
+.names{overflow-wrap:anywhere}.result-text,.pair{overflow-wrap:anywhere}
+@media(max-width:360px){.stage{padding-inline:7px}.panel{padding:11px}.config-gift-head,.config-gift{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 47px 40px;gap:4px}.config-gift .compact{width:40px;min-width:40px}.config-select{padding-left:4px;font-size:14px}}
+@media(prefers-reduced-motion:reduce){.fill{transition:none}}
+</style>
+</head>
+<body>
+<main>
+<section class="stage">
+<div class="spark" aria-hidden="true">✧ ❄ ✧ ❄ ✧</div>
+<div class="date">24 DE DICIEMBRE · 2026</div>
+<h1>Navidad en familia</h1>
+<p class="names" id="names">Gaby · Ricardo · Sol · Luz</p>
+<div class="wheelbox"><canvas width="800" height="800" role="img" aria-label="Ruleta con trece entregas de regalos familiares"></canvas><div class="pointer" aria-hidden="true"></div></div>
+<button type="button" class="spin" id="spin">GIRAR RULETA</button>
+<div class="result" aria-live="polite">
+<div class="result-caption" id="caption">EL SIGUIENTE REGALO</div>
+<div class="result-text" id="result">¿Quién sigue?</div>
+<div class="sub" id="sub">Gira para descubrirlo</div>
+<div id="celebration" class="celebration" aria-hidden="true"></div>
+</div>
+<div class="track"><div class="fill" id="fill"></div></div><div class="progress" id="progress">0 de 13 entregas completadas</div>
+</section>
+<section class="panel">
+<div class="panel-head"><h2>Orden de los regalos</h2><button type="button" class="reset" id="reset">Reiniciar</button></div>
+<p class="empty" id="empty">Los resultados aparecerán aquí.</p>
+<ol class="history" id="history"></ol>
+<label class="unique"><input type="checkbox" checked id="unique"> Evitar repetir entregas</label>
+</section>
+<details class="panel"><summary id="options-summary">Ver los 13 regalos</summary><div id="options"></div></details>
+<details class="panel" id="config">
+<summary class="config-summary">⚙ Configurar ruleta</summary>
+<fieldset class="config-fieldset" id="config-fields" aria-label="Configuración de la ruleta">
+<section class="config-block">
+<h3>Familiares</h3>
+<div id="family-editor"></div>
+<form class="config-add-person" id="add-person">
+<input id="new-person" class="config-input" aria-label="Nombre del nuevo familiar" placeholder="Nombre" maxlength="32" required>
+<button class="config-button" type="submit">Agregar</button>
+</form>
+<label class="config-checkbox"><input id="auto-pairs" type="checkbox" checked> Agregar también las combinaciones de regalos con el nuevo familiar.</label>
+</section>
+<section class="config-block">
+<h3>Entregas de regalos</h3>
+<div class="config-stat"><span id="config-total"></span><span id="config-members"></span></div>
+<button class="config-button full" type="button" id="generate">Completar combinaciones faltantes</button>
+<div class="config-gift-head"><span class="config-label">DE</span><span class="config-label">PARA</span><span class="config-label">CANT.</span><span></span></div>
+<div id="gift-editor"></div>
+<button class="config-button full" type="button" id="add-gift" style="margin-top:10px">+ Agregar entrega</button>
+<p class="config-note">Cambia la cantidad si una persona dará varios regalos a otra. Las entregas ya realizadas se conservan si siguen en la lista.</p>
+</section>
+<p class="config-feedback" id="config-feedback" role="status" hidden></p>
+<div class="config-actions">
+<button class="config-button gold" type="button" id="save-config">Guardar configuración</button>
+<button class="config-button" type="button" id="discard-config">Cancelar</button>
+<button class="config-button" type="button" id="restore-defaults">Restaurar inicial</button>
+</div>
+<p class="config-note">La configuración y el avance se guardan en este navegador y dispositivo.</p>
+</fieldset>
+</details>
+<p id="page-feedback" role="status" class="config-feedback" hidden></p>
+</main>
+<script>
+'use strict';
+const byId=id=>document.getElementById(id);
+const canvas=document.querySelector('canvas'),ctx=canvas.getContext('2d');
+const spin=byId('spin'),reset=byId('reset'),unique=byId('unique'),result=byId('result'),caption=byId('caption'),sub=byId('sub'),progress=byId('progress'),fill=byId('fill'),history=byId('history'),empty=byId('empty'),list=byId('options'),celebration=byId('celebration');
+const configBox=byId('config'),configFields=byId('config-fields'),familyEditor=byId('family-editor'),giftEditor=byId('gift-editor'),feedback=byId('config-feedback');
+const colors=['#9e3045','#287359','#a98243','#235747','#b53b49','#367b62','#a37c42','#8f2a40','#287359','#967138','#b53b49','#235747','#a98243'];
+const tau=Math.PI*2,storageKey='navidad-familia-2026-v2',legacyKey='navidad-familia-2026-v1',MAX_GIFTS=120,MAX_MEMBERS=30;
+const originalNames=['Gaby','Ricardo','Sol','Luz'];
+const legacyPairs=[[0,1],[0,2],[0,3],[1,2],[1,3],[1,0],[2,0],[2,1],[2,3],[3,0],[3,1],[3,2],[1,2]];
+const clone=x=>JSON.parse(JSON.stringify(x));
+const pairKey=(from,to)=>from+'~'+to;
+const keyName=name=>name.trim().toLocaleLowerCase('es');
+function defaults(){
+ const members=originalNames.map((name,i)=>({id:'m'+i,name}));
+ const gifts=legacyPairs.map(([a,b])=>({from:members[a].id,to:members[b].id,count:1}));
+ return {members,gifts:mergeGifts(gifts)};
+}
+function mergeGifts(gifts){
+ const result=new Map();
+ for(const gift of gifts){const key=pairKey(gift.from,gift.to),g=result.get(key);if(g)g.count+=gift.count;else result.set(key,{...gift});}
+ return Array.from(result.values());
+}
+function normalized(raw){
+ if(!raw||!Array.isArray(raw.members)||!Array.isArray(raw.gifts))throw Error('Configuración no válida.');
+ if(raw.members.length<2||raw.members.length>MAX_MEMBERS)throw Error('Agrega entre 2 y '+MAX_MEMBERS+' familiares.');
+ const ids=new Set(),names=new Set();
+ const members=raw.members.map(m=>{
+  if(!m||typeof m.id!=='string'||!/^m[a-z0-9]+$/i.test(m.id)||ids.has(m.id))throw Error('Hay un familiar no válido.');
+  const name=typeof m.name==='string'?m.name.trim():'';
+  if(!name||name.length>32)throw Error('Escribe un nombre de 1 a 32 caracteres para cada familiar.');
+  if(names.has(keyName(name)))throw Error('Los nombres de los familiares deben ser diferentes.');
+  ids.add(m.id);names.add(keyName(name));return {id:m.id,name};
+ });
+ const gifts=raw.gifts.map(g=>{
+  if(!g||!ids.has(g.from)||!ids.has(g.to)||g.from===g.to)throw Error('Elige dos familiares diferentes en cada entrega.');
+  const count=typeof g.count==='number'?g.count:Number(g.count);
+  if(!Number.isInteger(count)||count<1||count>MAX_GIFTS)throw Error('La cantidad de regalos debe ser un entero entre 1 y '+MAX_GIFTS+'.');
+  return {from:g.from,to:g.to,count};
+ });
+ if(!gifts.length)throw Error('Agrega al menos una entrega.');
+ const merged=mergeGifts(gifts),total=merged.reduce((n,g)=>n+g.count,0);
+ if(total>MAX_GIFTS)throw Error('La ruleta admite hasta '+MAX_GIFTS+' entregas en total.');
+ return {members,gifts:merged};
+}
+function expand(config){
+ const slots=[];
+ for(const g of config.gifts){const key=pairKey(g.from,g.to);for(let i=1;i<=g.count;i++)slots.push({id:key+'~'+i,from:g.from,to:g.to,key});}
+ return slots;
+}
+let config=defaults(),slots=expand(config),draft=clone(config);
+let angle=0,busy=false,used=new Set(),order=[],last=null,memberCounter=0;
+const normalize=a=>((a%tau)+tau)%tau;
+const targetAngle=index=>normalize(-(index+.5)*tau/slots.length);
+const nameOf=id=>config.members.find(m=>m.id===id)?.name??'';
+const draftName=id=>draft.members.find(m=>m.id===id)?.name.trim()||'Sin nombre';
+const slotIndex=id=>slots.findIndex(s=>s.id===id);
+function phrase(slot){return 'De '+nameOf(slot.from)+' para '+nameOf(slot.to);}
+function available(){return slots.filter(s=>!unique.checked||!used.has(s.id));}
+function choose(choices){
+ if(order.length===0){const first=choices.find(s=>keyName(nameOf(s.from))==='luz'&&keyName(nameOf(s.to))==='sol');if(first)return first;}
+ return choices[Math.floor(Math.random()*choices.length)];
+}
+function syncOrder(){
+ const valid=new Set(slots.map(s=>s.id));
+ order=order.filter(id=>valid.has(id));used=new Set(order);last=order.at(-1)??null;angle=last===null?0:targetAngle(slotIndex(last));
+}
+function save(){
+ try{localStorage.setItem(storageKey,JSON.stringify({config,order,unique:unique.checked}));return true;}catch(_){return false;}
+}
+function restore(){
+ try{
+  const raw=localStorage.getItem(storageKey);
+  if(raw){const data=JSON.parse(raw);config=normalized(data.config);slots=expand(config);order=Array.isArray(data.order)?data.order.filter(id=>typeof id==='string').slice(0,10000):[];unique.checked=data.unique!==false;syncOrder();return;}
+  const legacy=JSON.parse(localStorage.getItem(legacyKey)||'null');
+  if(legacy&&Array.isArray(legacy.order)){
+   const counts=new Map(),ids=legacyPairs.map(([a,b])=>{const key=pairKey('m'+a,'m'+b),n=(counts.get(key)||0)+1;counts.set(key,n);return key+'~'+n;});
+   order=legacy.order.filter(i=>Number.isInteger(i)&&i>=0&&i<ids.length).slice(0,10000).map(i=>ids[i]);unique.checked=legacy.unique!==false;syncOrder();save();
+  }
+ }catch(_){config=defaults();slots=expand(config);order=[];unique.checked=true;syncOrder();}
+}
+function draw(){
+ const c=400,r=366,n=slots.length,step=tau/n;
+ ctx.clearRect(0,0,800,800);
+ ctx.beginPath();ctx.arc(c,c,393,0,tau);ctx.fillStyle='#ad8849';ctx.fill();
+ ctx.beginPath();ctx.arc(c,c,381,0,tau);ctx.fillStyle='#f3d99a';ctx.fill();
+ ctx.save();ctx.translate(c,c);ctx.rotate(angle);
+ slots.forEach((slot,i)=>{
+  const a=-Math.PI/2+i*step,dim=unique.checked&&used.has(slot.id)&&slot.id!==last;
+  ctx.beginPath();ctx.moveTo(0,0);ctx.arc(0,0,r,a,a+step);ctx.closePath();ctx.fillStyle=dim?'#39473e':colors[i%colors.length];ctx.fill();
+  ctx.lineWidth=slot.id===last&&!busy?5:n>40?1:2;ctx.strokeStyle=slot.id===last&&!busy?'#ffeab5':'#e9ce8d';ctx.stroke();
+  ctx.save();ctx.rotate(a+step/2);ctx.translate(220,0);if(Math.cos(a+step/2+angle)<0)ctx.rotate(Math.PI);
+  ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle=dim?'#adb7ad':'#fff8e8';
+  const font=n<=13?26:n<=20?23:n<=32?19:n<=48?15:n<=70?12:9;
+  ctx.font='bold '+font+'px sans-serif';
+  let label=nameOf(slot.from)+' → '+nameOf(slot.to);
+  if(n>32){const shorten=name=>name.length>8?name.slice(0,7)+'…':name;label=shorten(nameOf(slot.from))+' → '+shorten(nameOf(slot.to));}
+  ctx.fillText(label,0,0,238);ctx.restore();
+ });ctx.restore();
+ for(let i=0;i<48;i++){const a=i*tau/48;ctx.beginPath();ctx.arc(c+387*Math.cos(a),c+387*Math.sin(a),4,0,tau);ctx.fillStyle='#fff1c5';ctx.fill();}
+ ctx.beginPath();ctx.arc(c,c,56,0,tau);ctx.fillStyle='#f4d898';ctx.fill();ctx.strokeStyle='#a57d40';ctx.lineWidth=5;ctx.stroke();
+ ctx.fillStyle='#79532a';ctx.textAlign='center';ctx.textBaseline='middle';ctx.font='49px Georgia';ctx.fillText('✦',c,c+1);
+}
+function showResult(){
+ const slot=slots.find(s=>s.id===last);
+ if(!slot){caption.textContent='EL SIGUIENTE REGALO';result.textContent='¿Quién sigue?';sub.textContent='Gira para descubrirlo';celebration.textContent='';return;}
+ caption.textContent='EL REGALO ES';result.textContent=phrase(slot);
+ sub.textContent=used.size===slots.length?'¡Todos los regalos entregados!':nameOf(slot.from)+' entrega su regalo a '+nameOf(slot.to);
+ celebration.textContent=used.size===slots.length?'✦ ❄ FELIZ NAVIDAD ❄ ✦':'✧ ✦ ✧';
+}
+function update(){
+ const total=slots.length,done=used.size;progress.textContent=done+' de '+total+' entregas completadas';fill.style.width=done/total*100+'%';
+ byId('names').textContent=config.members.map(m=>m.name).join(' · ');
+ byId('options-summary').textContent='Ver '+(total===1?'el regalo':'los '+total+' regalos');
+ canvas.setAttribute('aria-label','Ruleta con '+total+' entregas de regalos familiares');
+ spin.disabled=busy||available().length===0;reset.disabled=busy;unique.disabled=busy;configFields.disabled=busy;
+ spin.textContent=busy?'GIRANDO…':available().length===0?'¡FELIZ NAVIDAD!':'GIRAR RULETA';
+ const map=new Map(slots.map(s=>[s.id,s]));
+ history.replaceChildren();
+ order.forEach((id,k)=>{const slot=map.get(id);if(!slot)return;const row=document.createElement('li');row.className='pair';const num=document.createElement('span');num.className='num';num.textContent=String(k+1).padStart(2,'0');const text=document.createElement('span');text.textContent=phrase(slot);row.append(num,text);history.append(row);});
+ empty.hidden=order.length>0;
+ list.replaceChildren();slots.forEach(slot=>{const row=document.createElement('div');row.className='pair';const text=document.createElement('span');text.textContent=phrase(slot);const badge=document.createElement('span');badge.className='badge'+(used.has(slot.id)?' done':'');badge.textContent=used.has(slot.id)?'Entregado':'Pendiente';row.append(text,badge);list.append(row);});
+}
+function pageMessage(text){const el=byId('page-feedback');el.textContent=text;el.hidden=!text;}
+function persistProgress(){if(!save())pageMessage('No se pudo guardar en este navegador. El avance se conservará mientras esta página esté abierta.');}
+spin.addEventListener('click',()=>{
+ const choices=available();if(busy||!choices.length)return;
+ const selected=choose(choices),i=slotIndex(selected.id);busy=true;last=null;caption.textContent='LA SUERTE DECIDE';result.textContent='Girando…';sub.textContent='';celebration.textContent='';update();
+ const start=angle,target=targetAngle(i),delta=normalize(target-start)+tau*6,duration=matchMedia('(prefers-reduced-motion: reduce)').matches?100:4200,t0=performance.now();
+ function frame(t){const p=Math.max(0,Math.min(1,(t-t0)/duration));angle=start+delta*(1-Math.pow(1-p,4));draw();if(p<1){requestAnimationFrame(frame);return;}angle=target;used.add(selected.id);order.push(selected.id);last=selected.id;busy=false;persistProgress();showResult();draw();update();}
+ requestAnimationFrame(frame);
+});
+reset.addEventListener('click',()=>{if(busy)return;if(order.length&&!confirm('¿Reiniciar todas las entregas? Se conservarán los familiares y regalos configurados.'))return;angle=0;used.clear();order=[];last=null;persistProgress();showResult();draw();update();});
+unique.addEventListener('change',()=>{persistProgress();draw();update();});
+function configMessage(message,error=false){feedback.textContent=message;feedback.classList.toggle('error',error);feedback.hidden=!message;}
+function updateSummary(){
+ let total=0;for(const g of draft.gifts){const c=Number(g.count);if(Number.isInteger(c)&&c>0)total+=c;}
+ byId('config-total').textContent=total+' '+(total===1?'regalo':'regalos')+' · '+draft.gifts.length+' opciones';
+ byId('config-members').textContent=draft.members.length+' familiares';
+}
+function makeRemove(label,handler,disabled=false){
+ const b=document.createElement('button');b.type='button';b.className='config-button compact danger';b.textContent='×';b.setAttribute('aria-label',label);b.title=label;b.disabled=disabled;b.addEventListener('click',handler);return b;
+}
+function refreshSelectNames(){
+ giftEditor.querySelectorAll('select option').forEach(option=>{option.textContent=draftName(option.value);});
+}
+function renderFamily(){
+ familyEditor.replaceChildren();
+ draft.members.forEach((m,i)=>{
+  const row=document.createElement('div');row.className='config-person';
+  const input=document.createElement('input');input.className='config-input';input.value=m.name;input.maxLength=32;input.placeholder='Nombre';input.setAttribute('aria-label','Nombre del familiar '+(i+1));
+  input.addEventListener('input',()=>{m.name=input.value;refreshSelectNames();configMessage('');});
+  row.append(input,makeRemove('Quitar familiar '+m.name,()=>{
+   if(draft.members.length<=2)return;
+   draft.members=draft.members.filter(p=>p.id!==m.id);
+   draft.gifts=draft.gifts.filter(g=>g.from!==m.id&&g.to!==m.id);
+   renderDraft();
+  },draft.members.length<=2));
+  familyEditor.append(row);
+ });
+ byId('new-person').disabled=draft.members.length>=MAX_MEMBERS;
+}
+function fillSelect(select,value){select.replaceChildren();draft.members.forEach(m=>{const opt=document.createElement('option');opt.value=m.id;opt.textContent=draftName(m.id);select.append(opt);});select.value=value;}
+function makeSelect(value,label,handler){const s=document.createElement('select');s.className='config-select';s.setAttribute('aria-label',label);fillSelect(s,value);s.addEventListener('change',()=>{handler(s.value);configMessage('');updateSummary();});return s;}
+function renderGifts(){
+ giftEditor.replaceChildren();draft.gifts.forEach((g,i)=>{
+  const row=document.createElement('div');row.className='config-gift';
+  const from=makeSelect(g.from,'Quién regala, entrega '+(i+1),v=>g.from=v);
+  const to=makeSelect(g.to,'Quién recibe, entrega '+(i+1),v=>g.to=v);
+  const count=document.createElement('input');count.className='config-input';count.type='number';count.inputMode='numeric';count.min='1';count.max=String(MAX_GIFTS);count.step='1';count.value=g.count;count.setAttribute('aria-label','Cantidad de regalos, entrega '+(i+1));
+  count.addEventListener('input',()=>{g.count=count.value;updateSummary();configMessage('');});
+  row.append(from,to,count,makeRemove('Quitar entrega '+(i+1),()=>{draft.gifts.splice(i,1);renderGifts();updateSummary();configMessage('');}));
+  giftEditor.append(row);
+ });
+ byId('add-gift').disabled=draft.members.length<2||draft.gifts.length>=MAX_GIFTS;
+}
+function renderDraft(){renderFamily();renderGifts();updateSummary();configMessage('');}
+function addMissing(onlyId=null){
+ const existing=new Set(draft.gifts.map(g=>pairKey(g.from,g.to)));
+ const pending=[];
+ for(const a of draft.members)for(const b of draft.members){
+  if(a.id===b.id||(onlyId&&a.id!==onlyId&&b.id!==onlyId))continue;
+  const key=pairKey(a.id,b.id);if(existing.has(key))continue;
+  pending.push({from:a.id,to:b.id,count:1});existing.add(key);
+ }
+ const total=draft.gifts.reduce((sum,g)=>sum+(Number.isInteger(Number(g.count))&&Number(g.count)>0?Number(g.count):0),0);
+ if(total+pending.length>MAX_GIFTS)return -1;
+ draft.gifts.push(...pending);return pending.length;
+}
+byId('add-person').addEventListener('submit',e=>{
+ e.preventDefault();if(busy||draft.members.length>=MAX_MEMBERS)return;
+ const input=byId('new-person'),name=input.value.trim();
+ if(!name||name.length>32){configMessage('Escribe un nombre de 1 a 32 caracteres.',true);return;}
+ if(draft.members.some(m=>keyName(m.name)===keyName(name))){configMessage('Ese familiar ya existe.',true);return;}
+ let id;do{id='mnew'+(++memberCounter).toString(36);}while(draft.members.some(m=>m.id===id)||config.members.some(m=>m.id===id));
+ draft.members.push({id,name});
+ const added=byId('auto-pairs').checked?addMissing(id):0;
+ input.value='';renderDraft();if(added<0)configMessage('Familiar agregado. No se generaron sus combinaciones porque superarían '+MAX_GIFTS+' regalos. Elige las entregas manualmente.',true);
+});
+byId('generate').addEventListener('click',()=>{if(busy)return;const added=addMissing();renderGifts();updateSummary();configMessage(added<0?'Las combinaciones superarían '+MAX_GIFTS+' regalos. Agrega solo las que necesites.':added?added+' combinaciones agregadas.':'Todas las combinaciones ya están incluidas.',added<0);});
+byId('add-gift').addEventListener('click',()=>{
+ if(busy||draft.members.length<2||draft.gifts.length>=MAX_GIFTS)return;
+ let from=draft.members[0].id,to=draft.members[1].id;
+ const existing=new Set(draft.gifts.map(g=>pairKey(g.from,g.to)));
+ outer:for(const a of draft.members)for(const b of draft.members)if(a.id!==b.id&&!existing.has(pairKey(a.id,b.id))){from=a.id;to=b.id;break outer;}
+ draft.gifts.push({from,to,count:1});renderGifts();updateSummary();configMessage('');
+ giftEditor.lastElementChild?.querySelector('select')?.focus();
+});
+function reconcile(oldSlots,newSlots,oldOrder){
+ const oldMap=new Map(oldSlots.map(s=>[s.id,s])),newMap=new Map(newSlots.map(s=>[s.id,s])),mapping=new Map(),reserved=new Set();
+ const seen=[...new Set(oldOrder)];
+ for(const id of seen)if(newMap.has(id)){mapping.set(id,id);reserved.add(id);}
+ for(const id of seen)if(!mapping.has(id)){
+  const old=oldMap.get(id),replacement=old&&newSlots.find(s=>s.key===old.key&&!reserved.has(s.id));
+  if(replacement){mapping.set(id,replacement.id);reserved.add(replacement.id);}
+ }
+ return oldOrder.map(id=>mapping.get(id)).filter(Boolean);
+}
+byId('save-config').addEventListener('click',()=>{
+ if(busy)return;let next;
+ try{next=normalized(draft);}catch(err){configMessage(err.message,true);return;}
+ const newSlots=expand(next),newOrder=reconcile(slots,newSlots,order),lost=order.length-newOrder.length;
+ if(lost&&!confirm('Al guardar, '+lost+' '+(lost===1?'entrega ya realizada se quitará':'entregas ya realizadas se quitarán')+' del historial porque ya no existen en la configuración. ¿Continuar?'))return;
+ config=next;slots=newSlots;order=newOrder;syncOrder();draft=clone(config);
+ const persisted=save();renderDraft();draw();showResult();update();configBox.open=false;
+ pageMessage(persisted?'Configuración guardada.': 'Configuración aplicada. El navegador no permitió guardarla de forma permanente.');
+});
+byId('discard-config').addEventListener('click',()=>{if(busy)return;draft=clone(config);renderDraft();configBox.open=false;});
+byId('restore-defaults').addEventListener('click',()=>{if(busy)return;draft=defaults();renderDraft();configMessage('Configuración inicial restaurada en el editor. Guarda para aplicar.');});
+restore();draft=clone(config);renderDraft();showResult();draw();update();
+</script>
+</body>
+</html>
